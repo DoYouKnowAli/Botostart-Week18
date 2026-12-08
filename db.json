@@ -1,0 +1,19 @@
+{
+  "contacts": [
+    {
+      "name": "Ali",
+      "lastName": "Khalili",
+      "email": "do.you.know.ali1@gmail.com",
+      "phoneNumber": "+989200603907",
+      "id": "NVJnRlO7AuI"
+    },
+    {
+      "name": "Milad",
+      "lastName": "Azami",
+      "email": "miladazami120@gmail.com",
+      "phoneNumber": "09991116655",
+      "id": "pnwJo76UHxc"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

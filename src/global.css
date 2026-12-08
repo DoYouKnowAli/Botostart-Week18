@@ -1,0 +1,190 @@
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&display=swap");
+
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap");
+
+:root {
+  font-family: "Google Sans Flex", "Vazirmatn", system-ui, sans-serif;
+  line-height: 1.5;
+  color-scheme: dark;
+  --bg: #020100;
+  --secondary-bg: #202020;
+  --text: #ffffff;
+  --accent: #8ecae6;
+  --accent-dark: #4a9b6e;
+  --card: #0d0c0b;
+  --border: #2a2826;
+  --danger: #e63946;
+  --danger-hover: #c1121f;
+  --muted: #a0a0a0;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: auto;
+  max-width: 900px;
+  min-height: 100vh;
+  padding: 1.25rem;
+  background: linear-gradient(to top, var(--bg), var(--secondary-bg));
+  color: var(--text);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input {
+  font-family: inherit;
+}
+
+.modal-backdrop {
+  animation: backdropEnter 0.18s ease both;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal {
+  animation: modalEnter 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.modal h3 {
+  margin-bottom: 0.75rem;
+  color: var(--text);
+  font-size: 1.2rem;
+}
+
+.modal p {
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.modal-actions button {
+  padding: 0.55rem 1.2rem;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: 0.15s ease;
+}
+
+.modal-actions .cancel {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.modal-actions .cancel:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+.modal-actions .confirm {
+  background: var(--danger);
+  color: white;
+}
+
+.modal-actions .confirm:hover {
+  background: var(--danger-hover);
+}
+
+.modal-actions .confirm-accent {
+  background: var(--accent);
+  color: #020100;
+}
+
+.modal-actions .confirm-accent:hover {
+  background: var(--accent-dark);
+  color: white;
+}
+
+@keyframes backdropEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop,
+  .modal {
+    animation: none;
+  }
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pageSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageFadeIn 0.8s ease-out both;
+}
+
+.header-enter {
+  animation: pageSlideUp 0.7s ease-out both;
+}
+
+.content-enter {
+  animation: pageSlideUp 0.9s ease-out 0.2s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .header-enter,
+  .content-enter {
+    animation: none;
+  }
+}
